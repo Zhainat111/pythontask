@@ -47,12 +47,16 @@ nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
 #who label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 #who input{width:220px}#cls{width:110px!important}
 #status{font-size:14px;flex:1 1 260px}
+#proc{flex-basis:100%;margin:0;font-size:14px;padding:8px 12px;border-radius:8px;background:var(--sea)}
+#iw{font-weight:600}
 </style>
 <section class="wrap" id="who">
   <label>Аты-жөнің<input id="nm" autocomplete="name" placeholder="Мысалы: Әлиев Арман"></label>
   <label>Сынып<input id="cls" list="clsl" placeholder="10А"></label>
   <datalist id="clsl"><option>10А</option><option>10Ә</option><option>10Б</option><option>11А</option><option>11Ә</option><option>11Б</option></datalist>
   <div id="status" class="mut">Python жүктелуде…</div>
+  <button id="fsb" type="button">Толық экранда жұмыс істеу</button>
+  <p id="proc">Бұл бетте адалдық бақылауы қосулы: беттен шығу, код қою әрекеттері және жұмыс уақыты мұғалімге көрінеді. Код қоюға (Ctrl+V) болмайды — өзің жаз.</p>
 </section>
 
 <style>
@@ -87,7 +91,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
     <p id="ptext"></p>
     <div class="scroll"><table id="pex"></table></div>
     <textarea id="ed" spellcheck="false" aria-label="Python коды"></textarea>
-    <div class="bar"><button class="main" id="run" disabled>Тексеру</button><button id="clr">Тазалау</button><span id="note" class="mut"></span></div>
+    <div class="bar"><button class="main" id="run" disabled>Тексеру</button><button id="clr">Тазалау</button><span id="note" class="mut"></span><span id="iw" class="bad"></span></div>
     <div id="res" aria-live="polite"></div>
   </article>
 </main>
@@ -104,6 +108,9 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
 #sum i span{display:block;height:100%;background:var(--ok)}
 #tt td.c{text-align:center;cursor:pointer;font-weight:800}
 #tt td.c:hover{background:var(--sea)}
+#tt td.warn{background:light-dark(#fff1d6,#3a2a10)}#tt sup{color:var(--brown)}
+#legend{font-size:14px;color:var(--mut);margin-top:10px}
+#codev ul{margin:8px 0;padding-left:20px}
 #codev{margin-top:18px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px}
 #codev pre{font:14px/1.45 'Overpass Mono',monospace;margin:8px 0 0}
 @media(max-width:600px){#sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -119,6 +126,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
   </div>
   <div id="sum"></div>
   <div class="scroll"><table id="tt"></table></div>
+  <p id="legend">⚠ — адалдық ескертуі: беттен 3+ рет шығу, кодтың бірден пайда болуы, код қою әрекеттері, басқа оқушының кодына 85%+ ұқсастық. Бұл тек белгі, дәлел емес: ұяшықты басып, мәліметін қараңыз да, оқушымен сөйлесіңіз.</p>
   <div id="codev" hidden></div>
 </section>
 
@@ -266,10 +274,10 @@ function show(i){
   $('ptags').innerHTML=`<span class="tag">${esc(p.k.split(' · ')[0])}</span><span class="tag">Деңгейі: ${esc(p.lv)}</span>`;
   $('ptext').textContent=p.x;
   $('pex').innerHTML='<tr><th>Мысал</th><th>Енгізу</th><th>Нәтиже</th></tr>'+p.T.slice(0,SHOW).map((t,j)=>`<tr><td>${j+1}</td><td><pre>${esc(t[0])}</pre></td><td><pre>${esc(t[1])}</pre></td></tr>`).join('');
-  $('ed').value=codes[K(i)]??'';
+  $('ed').value=codes[K(i)]??'';lastLen=$('ed').value.length;
   $('res').innerHTML='';$('note').textContent=`Барлығы ${p.T.length} тест: ${SHOW} мысал + ${p.T.length-SHOW} жасырын`;
   const r=mine.r[K(i)];if(r)$('res').innerHTML=`<p class="mut">Соңғы тексеру: ${r.ok?'<span class="ok">қабылданды</span>':'<span class="bad">қабылданбады</span>'} (${r.pass}/${r.total} тест, ${r.tries} әрекет)</p>`;
-  drawList();
+  drawList();showIW();
 }
 function saveDraft(){if(cur<0)return;codes[K(cur)]=$('ed').value;ls.set('py8codes',codes)}
 function setStat(){
@@ -306,7 +314,7 @@ async function check(){
   if(prev?.ok&&!ok)mine.r[key].code=prev.code;
   drawList();ls.set('py8mine',mine);
   if(API_OK){$('note').textContent='Жіберілуде…';
-    try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm,cls:cl,p:off()+cur+1,ok,pass,total:p.T.length,code:code.slice(0,5000)})});
+    try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm,cls:cl,p:off()+cur+1,ok,pass,total:p.T.length,code:code.slice(0,5000),ig:ig()})});
       const j=await r.json();$('note').textContent=j.ok?'Нәтиже мұғалімге жіберілді':'Жіберілмеді: '+(j.error||'')}
     catch(e){$('note').textContent='Нәтиже жіберілмеді: интернетті тексер'}}
 }
@@ -322,6 +330,24 @@ $('ed').addEventListener('keydown',e=>{
   else if(e.key==='Enter'&&!e.ctrlKey){const s=t.value.slice(0,t.selectionStart),line=s.split('\n').pop();let ind=line.match(/^[ ]*/)[0];if(/:\s*$/.test(line))ind+='    ';e.preventDefault();t.setRangeText('\n'+ind,t.selectionStart,t.selectionEnd,'end');saveDraft()}
   else if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();if(!$('run').disabled)check()}
 });
+/* ---------- adaldyq baqylauy ---------- */
+const IG=()=>mine.ig??={};
+const ig=()=>{if(cur<0)return {};return IG()[K(cur)]??={leave:0,away:0,paste:0,ins:0,keys:0,sec:0,fs:0}};
+const onStudent=()=>!$('student').hidden;
+let awayT=0,dirty=false,lastLen=0;
+function goAway(){if(awayT||!onStudent())return;awayT=Date.now();ig().leave++;dirty=true}
+function comeBack(){if(!awayT)return;ig().away+=Math.round((Date.now()-awayT)/1000);awayT=0;dirty=true;showIW()}
+document.addEventListener('visibilitychange',()=>document.hidden?goAway():comeBack());
+addEventListener('blur',goAway);addEventListener('focus',comeBack);
+function showIW(){const g=ig();$('iw').textContent=g.leave?`Бұл есепте беттен ${g.leave} рет шықтың`:''}
+for(const ev of ['paste','drop'])$('ed').addEventListener(ev,e=>{e.preventDefault();ig().paste++;dirty=true;$('note').textContent='Код қоюға болмайды — өзің жаз'});
+$('ed').addEventListener('keydown',e=>{if(e.key.length===1||e.key==='Enter'||e.key==='Backspace'){ig().keys++;dirty=true}},true);
+$('ed').addEventListener('focus',()=>{lastLen=$('ed').value.length});
+$('ed').addEventListener('input',e=>{const n=$('ed').value.length;if(n-lastLen>25&&!/^insertFromPaste|^insertFromDrop/.test(e.inputType||'')){ig().ins++;dirty=true}lastLen=n});
+setInterval(()=>{if(onStudent()&&!document.hidden&&document.hasFocus()&&cur>=0){ig().sec+=5;dirty=true}if(dirty){dirty=false;ls.set('py8mine',mine)}},5000);
+$('fsb').addEventListener('click',async()=>{try{await document.documentElement.requestFullscreen()}catch{$('fsb').textContent='Толық экран бұл жерде қолжетімсіз'}});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&onStudent()){ig().fs++;dirty=true}});
+
 const me=ls.get('py8me',{});$('nm').value=me.nm||'';$('cls').value=me.cl||'';
 
 /* ---------- teacher ---------- */
@@ -334,18 +360,40 @@ function drawT(){
   const L=subs.filter(s=>!f||s.d.cls===f).sort((a,b)=>(a.d.cls||'').localeCompare(b.d.cls||'')||(a.d.name||'').localeCompare(b.d.name||''));
   $('tinfo').textContent=L.length?`${L.length} оқушы. Ұяшықты бассаң, оқушының коды ашылады.`:'Әзірге нәтиже жоқ. Оқушылар есеп тексерген сайын кесте автоматты түрде толады.';
   $('sum').innerHTML=ALL.map((p,i)=>{const n=L.filter(s=>s.d.r?.['p'+(i+1)]?.ok).length,pc=L.length?Math.round(n/L.length*100):0;return `<div><span class="mut">${i+1}-есеп</span><b>${n}/${L.length}</b><span class="mut" style="font-size:13px">${esc(p.t)}</span><i><span style="width:${pc}%"></span></i></div>`}).join('');
-  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+ALL.map((p,i)=>`<th style="text-align:center" title="${esc(p.t)}">${i+1}</th>`).join('')+'<th>Ұпай</th><th>Соңғы</th></tr>'+
-   L.map(s=>{const r=s.d.r||{};let n=0;
+  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+ALL.map((p,i)=>`<th style="text-align:center" title="${esc(p.t)}">${i+1}</th>`).join('')+'<th>Ұпай</th><th title="Адалдық ескертулері бар есептер саны">⚠</th><th>Соңғы</th></tr>'+
+   L.map(s=>{const r=s.d.r||{};let n=0,nf=0;
      const cells=ALL.map((p,i)=>{const x=r['p'+(i+1)];if(x?.ok)n++;
-       return `<td class="c ${x?(x.ok?'ok':'bad'):'mut'}" data-u="${esc(s.id)}" data-p="${i+1}" title="${x?esc(x.tries+' әрекет'):''}">${x?(x.ok?'✓':'✗'+x.tries):'–'}</td>`}).join('');
-     return `<tr><td>${esc(s.d.name||'—')}</td><td>${esc(s.d.cls||'')}</td>${cells}<td><b>${n}/18</b></td><td class="mut">${esc(fmt(s.d.at))}</td></tr>`}).join('');
+       const fl=x?flags(x,s.id,i+1):[];if(fl.length)nf++;
+       return `<td class="c ${x?(x.ok?'ok':'bad'):'mut'}${fl.length?' warn':''}" data-u="${esc(s.id)}" data-p="${i+1}" title="${x?esc(x.tries+' әрекет'+(fl.length?'; '+fl.join('; '):'')):''}">${x?(x.ok?'✓':'✗'+x.tries):'–'}${fl.length?'<sup>⚠</sup>':''}</td>`}).join('');
+     return `<tr><td>${esc(s.d.name||'—')}</td><td>${esc(s.d.cls||'')}</td>${cells}<td><b>${n}/18</b></td><td class="${nf?'bad':'mut'}">${nf?'⚠ '+nf:'—'}</td><td class="mut">${esc(fmt(s.d.at))}</td></tr>`}).join('');
 }
+/* ukhsastyq: code similarity between students */
+let SIM={};
+function toks(c){const KW=new Set('False None True and as break continue def del elif else for from global if import in is lambda not or pass return while with print input int float str len range list map split sum max min abs round sorted append insert remove pop open'.split(' '));
+  return String(c).replace(/#.*$/gm,'').match(/[A-Za-z_]\w*|\d+|\S/g)?.map(t=>/^[A-Za-z_]/.test(t)&&!KW.has(t)?'v':t)||[]}
+function grams(t){const s=new Set();for(let i=0;i+3<=t.length;i++)s.add(t[i]+' '+t[i+1]+' '+t[i+2]);return s}
+function calcSim(){SIM={};
+  for(let p=1;p<=18;p++){const L=subs.map(s=>({id:s.id,x:s.d.r['p'+p]})).filter(o=>o.x?.code&&o.x.code.length>=80).map(o=>({id:o.id,g:grams(toks(o.x.code))}));
+    for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++){const A=L[a].g,B=L[b].g;let k=0;for(const z of A)if(B.has(z))k++;const j=k/(A.size+B.size-k||1);
+      if(j>=0.85)for(const [u,w] of [[L[a].id,L[b].id],[L[b].id,L[a].id]])((SIM[p]??={})[u]??=[]).push({id:w,pct:Math.round(j*100)})}}}
+function flags(x,id,p){const g=x.ig||{},f=[];
+  if(g.leave>=3)f.push(`беттен ${g.leave} рет шыққан`);
+  if(g.ins>0)f.push(`кодтың үлкен бөлігі бірден пайда болған (${g.ins} рет)`);
+  if(g.paste>=3)f.push(`код қоюға ${g.paste} рет әрекет жасаған`);
+  if(g.fs>=2)f.push(`толық экраннан ${g.fs} рет шыққан`);
+  if(x.ok&&g.keys!=null&&x.code&&g.keys<x.code.replace(/\s/g,'').length*0.5)f.push('пернелер саны код көлемінен әлдеқайда аз');
+  const s=SIM[p]?.[id];if(s?.length)f.push('басқа оқушының кодына өте ұқсас');
+  return f}
 $('fcls').addEventListener('change',drawT);
+function igBox(x,id,p){const g=x.ig;if(!g)return '<p class="mut">Бақылау деректері жоқ.</p>';
+  const mm=s=>s>=60?Math.floor(s/60)+' мин '+(s%60)+' с':s+' с';
+  const fl=flags(x,id,p),sim=(SIM[p]?.[id]||[]).map(o=>{const t=subs.find(z=>z.id===o.id);return esc((t?.d.name||'?')+' ('+(t?.d.cls||'')+') — '+o.pct+'%')});
+  return `<ul><li>Жұмыс уақыты: ${mm(g.sec|0)}</li><li>Беттен шығу: ${g.leave|0} рет, барлығы ${mm(g.away|0)}</li><li>Код қою әрекеті (бұғатталды): ${g.paste|0}</li><li>Кодтың бірден пайда болуы: ${g.ins|0}</li><li>Басылған перне: ${g.keys|0}</li><li>Толық экраннан шығу: ${g.fs|0}</li>${sim.length?`<li class="bad">Ұқсас код: ${sim.join(', ')}</li>`:''}</ul>${fl.length?`<p class="bad">⚠ ${esc(fl.join('; '))}</p>`:'<p class="ok">Ескерту жоқ</p>'}`}
 $('tt').addEventListener('click',e=>{const c=e.target.closest('td.c');if(!c)return;
   const s=subs.find(x=>x.id===c.dataset.u),x=s?.d.r?.['p'+c.dataset.p],v=$('codev');
   if(!x){v.hidden=true;return}
   v.hidden=false;
-  v.innerHTML=`<b>${esc(s.d.name)} (${esc(s.d.cls)}) · ${esc(c.dataset.p)}-есеп</b> — <span class="${x.ok?'ok':'bad'}">${x.ok?'қабылданды':'қабылданбады'}</span>, соңғы тексеру ${x.pass}/${x.total} тест, ${x.tries} әрекет, ${esc(fmt(x.at))}<pre>${esc(x.code||'')}</pre>`;
+  v.innerHTML=`<b>${esc(s.d.name)} (${esc(s.d.cls)}) · ${esc(c.dataset.p)}-есеп</b> — <span class="${x.ok?'ok':'bad'}">${x.ok?'қабылданды':'қабылданбады'}</span>, соңғы тексеру ${x.pass}/${x.total} тест, ${x.tries} әрекет, ${esc(fmt(x.at))}${igBox(x,s.id,+c.dataset.p)}<pre>${esc(x.code||'')}</pre>`;
   v.scrollIntoView({behavior:'smooth',block:'nearest'});
 });
 $('csv').addEventListener('click',async()=>{
@@ -372,17 +420,18 @@ async function load(){
     if(j.error){$('tinfo').textContent=j.error==='key'?'Кілт қате.':'Қате: '+j.error;$('tctl').hidden=true;return}
     ls.set('py8key',tkey);$('login').hidden=true;$('tctl').hidden=false;
     const m={};
-    for(const [at,name,cls,p,ok,pass,total,code] of j.rows){
+    for(const [at,name,cls,p,ok,pass,total,code,igs] of j.rows){
       const id=(String(cls).trim()+'|'+String(name).trim()).toLowerCase();
       const s=m[id]??={id,d:{name:String(name).trim(),cls:String(cls).trim().toUpperCase(),at:0,r:{}}};
       const t=+new Date(at),k='p'+p,x=s.d.r[k]??={ok:false,tries:0};
       const good=ok===true||ok==='TRUE'||ok==='true';
       x.tries++;x.pass=pass;x.total=total;x.at=t;
+      try{if(igs)x.ig=JSON.parse(igs)}catch{}
       if(good||!x.ok)x.code=String(code??'');
       if(good)x.ok=true;
       if(t>s.d.at)s.d.at=t;
     }
-    subs=Object.values(m);drawT();
+    subs=Object.values(m);calcSim();drawT();
   }catch(e){$('tinfo').textContent='Нәтижелер жүктелмеді. Интернетті немесе сілтемені тексеріңіз.'}
 }
 $('login').addEventListener('submit',e=>{e.preventDefault();tkey=$('key').value.trim();load()});
