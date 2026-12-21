@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python: циклдер бойынша 6 есеп</title>
+<title>Python: программалау есептері</title>
 <meta name="description" content="8-сыныпқа арналған Python есептері: for, кірістірілген цикл, while, continue, break және else тақырыптары бойынша 6 есеп. Оқушы кодын жазып, браузерде тексереді, жасырын тесттер дұрыс не қате екенін көрсетеді. Мұғалім кабинетінде әр оқушының нәтижесі мен коды кесте түрінде көрінеді. Онлайн тексеру жүйесі, автоматты тестер.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -38,7 +38,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
 </style>
 <header><div class="wrap">
-  <div><h1>Python: циклдер бойынша 6 есеп</h1><p>8-сынып · Информатика, IV бөлім · кодыңды жазып, «Тексеру» батырмасын бас</p></div>
+  <div><h1>Python: программалау есептері</h1><p>8, 9, 10-сынып · сыныбыңды жаз, кодыңды жазып, «Тексеру» батырмасын бас</p></div>
   <nav id="nav"><a href="#" id="navS">Есептер</a><a href="#teacher" id="navT">Мұғалім кабинеті</a></nav>
 </div></header>
 
@@ -58,6 +58,7 @@ nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
 <style>
 #student{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-block:20px 48px}
 #plist{display:grid;gap:6px;align-content:start}
+#gtabs{display:flex;gap:6px;margin-bottom:10px}#gtabs button{flex:1;padding:0 4px;font-size:14px;white-space:nowrap;border-color:var(--line)}#gtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #plist button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);padding:8px 12px;height:auto}
 #plist button[aria-current]{border-color:var(--ink)}
 #plist b{font-size:20px;width:22px}
@@ -79,7 +80,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
 @media(max-width:760px){#student{grid-template-columns:minmax(0,1fr)}#plist{grid-template-columns:repeat(3,minmax(0,1fr))}#plist small{display:none}}
 </style>
 <main class="wrap" id="student">
-  <div id="plist"></div>
+  <div><div id="gtabs" role="tablist"></div><div id="plist"></div></div>
   <article id="prob">
     <h2 id="ptitle"></h2>
     <div id="ptags"></div>
@@ -123,7 +124,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
 
 <script>
 {
-const P=[
+const G={8:[
  {t:'Кітап оқу марафоны',k:'for циклі · §4.1',lv:'жеңіл',need:[/\bfor\b/,'for'],
   x:'Айша n күн кітап оқыды. Бірінші күні ол a бет, ал келесі әр күні алдыңғы күнгіден d бет артық оқыды. Айшаның барлығы неше бет оқығанын және неше күнде 20 немесе одан көп бет оқығанын анықтайтын программа құр. Енгізу: n, a, d — әрқайсысы жеке жолда. Шығару: барлық бет саны, содан кейін күн саны — жеке жолдарда.',
   T:[['5\n10\n4','90\n2'],['3\n5\n2','21\n0'],['4\n20\n0','80\n4'],['1\n19\n5','19\n0']]},
@@ -142,7 +143,48 @@ const P=[
  {t:'Телефон құлпы',k:'циклдің else блогы · §4.6',lv:'күрделі',need:[/^[ \t]*else\s*:/m,'else'],
   x:'Бірінші жолда телефонның дұрыс коды берілген. Пайдаланушыға кодты енгізуге 3 мүмкіндік беріледі. Код дұрыс енгізілсе, «Ashyldy» сөзі мен нешінші әрекетте ашылғанын шығарып, циклді тоқтат. Үш әрекет те қате болса, «Bugattaldy» сөзін шығар. Есепті циклдің else блогын қолданып шеш.',
   T:[['2580\n1234\n2580','Ashyldy 2'],['2580\n1111\n2222\n3333','Bugattaldy'],['4321\n4321','Ashyldy 1'],['7007\n1\n2\n7007','Ashyldy 3']]}
-];
+],
+9:[
+ {t:"Орташадан жылы күндер",k:"бірөлшемді массив · §4.1–4.2",lv:"жеңіл",need:[/\bsplit\s*\(/,"split()"],
+  x:"Бірінші жолда n саны, екінші жолда n күннің ауа температурасы бір жолда бос орын арқылы берілген. Температураларды тізімге енгізіп, орташа температурадан жоғары болған күндердің температураларын енгізілген ретімен бір жолға шығар.",
+  T:[["5\n20 25 18 30 22","25 30"],["4\n10 10 10 14","14"],["6\n-5 3 0 7 -2 9","3 7 9"],["3\n1 2 6","6"]]},
+ {t:"Санды іздеу",k:"элементті іздеу · §4.3",lv:"жеңіл",need:[/\bfor\b|\bwhile\b/,"цикл"],
+  x:"Бірінші жолда бүтін сандар тізімі бір жолда, екінші жолда x саны берілген. x саны тізімде бірінші рет нешінші орында тұрғанын (нөмірлеу 1-ден басталады) және тізімде неше рет кездесетінін шығар. x тізімде жоқ болса, бірінші жолға -1 шығар.",
+  T:[["4 7 2 7 9 7\n7","2\n3"],["5 1 3\n8","-1\n0"],["8\n8","1\n1"],["2 2 2 2\n2","1\n4"]]},
+ {t:"Ең үлкен мен ең кішінің орны",k:"элементтердің орнын ауыстыру · §4.5",lv:"орташа",need:[/./,""],
+  x:"Бір жолда бүтін сандар тізімі берілген. Тізімдегі ең үлкен элемент пен ең кіші элементтің орындарын ауыстырып, тізімді бір жолға шығар. Ең үлкен немесе ең кіші элемент бірнешеу болса, олардың біріншісін ал.",
+  T:[["5 9 1 7 3","5 1 9 7 3"],["4 4 8 2","4 4 2 8"],["-3 10 6","10 -3 6"],["1 2 3 4 5","5 2 3 4 1"]]},
+ {t:"Кемуі бойынша сұрыптау",k:"сұрыптау · §4.6",lv:"орташа",need:[/\bfor\b|\bwhile\b/,"цикл"],ban:/\bsort(ed)?\s*\(/,
+  x:"Бір жолда бүтін сандар тізімі берілген. Тізімді кемуі бойынша (үлкеннен кішіге қарай) сұрыптап, бір жолға шығар. sort() пен sorted() қолдануға болмайды: көпіршікті сұрыптау немесе таңдау арқылы сұрыптау алгоритмін өзің жаз.",
+  T:[["3 8 1 9 4","9 8 4 3 1"],["5 5 2 7","7 5 5 2"],["10","10"],["-1 -5 0 3","3 0 -1 -5"]]},
+ {t:"Өшіру және кірістіру",k:"элементті өшіру және кірістіру · §4.7",lv:"орташа",need:[/\.(remove|pop|insert)\s*\(|\bdel\b/,"remove(), pop(), insert() немесе del"],
+  x:"Бірінші жолда бүтін сандар тізімі, екінші жолда x саны берілген. Тізімнен x-ке тең барлық элементті өшір. Содан кейін тізімнің басына (0-орынға) қалған элементтердің санын кірістіріп, тізімді бір жолға шығар.",
+  T:[["4 0 7 0 2 0\n0","3 4 7 2"],["1 2 3\n5","3 1 2 3"],["6 6 6\n6","0"],["3 1 3 2\n3","2 1 2"]]},
+ {t:"Сынып журналы",k:"екіөлшемді массив · §4.8–4.9",lv:"күрделі",need:[/./,""],
+  x:"Бірінші жолда n және m сандары берілген: n — оқушылар саны, m — бағалар саны. Келесі n жолдың әрқайсысында бір оқушының m бағасы бос орын арқылы жазылған. Әр оқушының бағаларының қосындысын жеке жолға шығар. Соңғы жолға қосындысы ең үлкен оқушының нөмірін шығар (бірнешеу болса, біріншісінің).",
+  T:[["3 4\n5 4 3 5\n2 3 4 1\n5 5 5 4","17\n10\n19\n3"],["2 2\n1 1\n3 0","2\n3\n2"],["1 3\n7 8 9","24\n1"],["3 2\n4 4\n9 1\n2 2","8\n10\n4\n2"]]}
+],
+10:[
+ {t:"Үш санның ЕҮОБ-ы",k:"функциялар · §3.1–3.4",lv:"жеңіл",need:[/\bdef\s+\w+\s*\(/,"def арқылы өз функцияң"],
+  x:"Екі санның ең үлкен ортақ бөлгішін (ЕҮОБ) қайтаратын функция жаз. Сол функцияны қолданып, енгізілген үш натурал санның ЕҮОБ-ын тап. Енгізу: a, b, c — жеке жолдарда.",
+  T:[["12\n18\n24","6"],["7\n14\n5","1"],["100\n75\n50","25"],["9\n9\n9","9"]]},
+ {t:"Баспалдақ",k:"рекурсия · §3.5",lv:"орташа",need:[/def\s+(\w+)\s*\([^)]*\)\s*:[\s\S]*?\n[ \t]+[^\n]*\b\1\s*\(/,"рекурсия (функция өзін-өзі шақыруы керек)"],
+  x:"Баспалдақта n саты бар (1 ≤ n ≤ 20). Бір қадаммен бір немесе екі сатыға көтерілуге болады. Ең жоғарғы сатыға неше түрлі жолмен шығуға болады? Есепті рекурсивті функция арқылы шеш. Мысалы, n = 4 болса, 5 түрлі жол бар.",
+  T:[["4","5"],["1","1"],["2","2"],["10","89"]]},
+ {t:"Ең ұзын сөз",k:"жолдармен жұмыс · §3.6",lv:"орташа",need:[/./,""],
+  x:"Латын әріптерімен жазылған сөйлем берілген, сөздер бір бос орын арқылы бөлінген. Сөйлемдегі сөздердің санын және ең ұзын сөзді жеке жолдарға шығар. Ең ұзын сөз бірнешеу болса, біріншісін шығар.",
+  T:[["Python tili oqushylarga qyzyqty","4\noqushylarga"],["bir","1\nbir"],["Men kitap oqimyn","3\noqimyn"],["aa bbb cc ddd","4\nbbb"]]},
+ {t:"Палиндром сөйлем",k:"жолдық әдістер · §3.7–3.8",lv:"орташа",need:[/\.(lower|upper|replace|split|join|casefold)\s*\(/,"жолдық әдіс (lower, replace т.б.)"],
+  x:"Сөйлем берілген. Бос орындар мен бас-кіші әріп айырмашылығын ескермегенде, ол солдан оңға және оңнан солға бірдей оқыла ма? Иә болса «Ia», жоқ болса «Joq» шығар. Жолдық әдістерді қолдан.",
+  T:[["Alla","Ia"],["Kok tobe","Joq"],["Python","Joq"],["A roza upala na lapu Azora","Ia"]]},
+ {t:"Файлдағы бағалар",k:"файлдармен жұмыс · §3.10",lv:"күрделі",need:[/\bopen\s*\(/,"open() арқылы файлды оқу"],
+  x:"input.txt файлының әр жолында оқушының аты мен балы бос орын арқылы жазылған. Файлды open() арқылы оқып, 50 немесе одан көп балл алған оқушылардың санын және ең жоғары балл алған оқушының атын жеке жолдарға шығар. Ең жоғары балл бірнешеу болса, файлда бірінші тұрғанын шығар. input() қолданбай, тек файлдан оқы.",
+  T:[["Arman 72\nDana 45\nAlibek 88\nAida 50","3\nAlibek"],["Marat 30\nSaule 49","0\nSaule"],["Nurlan 100","1\nNurlan"],["Asel 60\nTimur 95\nZhan 95\nOla 10","3\nTimur"]]},
+ {t:"Көпіршікті сұрыптау",k:"сұрыптау әдістері · §3.11–3.12",lv:"күрделі",need:[/\bfor\b|\bwhile\b/,"цикл"],ban:/\bsort(ed)?\s*\(/,
+  x:"Бір жолда бүтін сандар тізімі берілген. Оны көпіршікті сұрыптау (bubble sort) әдісімен өсуі бойынша сұрыпта. Бірінші жолға сұрыпталған тізімді, екінші жолға сұрыптау кезінде көршілес элементтердің неше рет орын ауыстырғанын шығар. sort() пен sorted() қолдануға болмайды.",
+  T:[["5 3 8 1","1 3 5 8\n4"],["1 2 3","1 2 3\n0"],["4 3 2 1","1 2 3 4\n6"],["7 7 2","2 7 7\n2"]]}
+]};
+let gr=8,P=G[8];
 const SHOW=2;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -151,6 +193,8 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const API_URL='https://script.google.com/macros/s/AKfycbx6SQK8vuUUVEewHhq-thdijlv6Pvl3VLhLwU3ItCmXYVJbInc68PCvDGJw7xPWsn9y/exec';
 const API_OK=/^https:\/\/script\.google\.com\//.test(API_URL);
 let cur=0, codes=ls.get('py8codes',{}), mine=ls.get('py8mine',{r:{}}), ready=false;
+const K=i=>'g'+gr+'p'+(i+1);
+for(const o of [codes,mine.r])for(const k of Object.keys(o))if(/^p\d$/.test(k)){o['g8'+k]=o[k];delete o[k]}
 
 /* ---------- Python worker ---------- */
 const WSRC=`
@@ -168,6 +212,8 @@ def __run(code, inp):
     out = io.StringIO(); old = sys.stdout; sys.stdout = out; err = ''
     g = {'__name__': '__main__', 'input': _inp}
     try:
+        with open('input.txt', 'w') as fh:
+            fh.write(inp)
         exec(compile(code, 'main.py', 'exec'), g)
     except SyntaxError as e:
         err = f'SyntaxError ({e.lineno}-жол): {e.msg}'
@@ -207,21 +253,23 @@ function same(got,exp){
 
 /* ---------- student UI ---------- */
 function drawList(){
-  $('plist').innerHTML=P.map((p,i)=>{const r=mine.r['p'+(i+1)];
+  $('plist').innerHTML=P.map((p,i)=>{const r=mine.r[K(i)];
     return `<button data-i="${i}"${i===cur?' aria-current="true"':''}><b>${i+1}</b><span>${esc(p.t)}<small>${esc(p.k.split(' · ')[0])}</small></span><span class="dot ${r?(r.ok?'ok':'bad'):''}"></span></button>`}).join('');
 }
+function setGrade(g){if(!G[g]||g===gr&&$('gtabs').innerHTML)return drawTabs();saveDraft();gr=g;P=G[g];cur=-1;show(0);drawTabs()}
+function drawTabs(){$('gtabs').innerHTML=[8,9,10].map(g=>`<button role="tab" data-g="${g}" aria-selected="${g===gr}">${g}-сынып</button>`).join('')}
 function show(i){
   saveDraft();cur=i;const p=P[i];
   $('ptitle').textContent=`${i+1}-есеп. ${p.t}`;
   $('ptags').innerHTML=`<span class="tag">${esc(p.k)}</span><span class="tag">Деңгейі: ${esc(p.lv)}</span>`;
   $('ptext').textContent=p.x;
   $('pex').innerHTML='<tr><th>Мысал</th><th>Енгізу</th><th>Нәтиже</th></tr>'+p.T.slice(0,SHOW).map((t,j)=>`<tr><td>${j+1}</td><td><pre>${esc(t[0])}</pre></td><td><pre>${esc(t[1])}</pre></td></tr>`).join('');
-  $('ed').value=codes['p'+(i+1)]??'';
+  $('ed').value=codes[K(i)]??'';
   $('res').innerHTML='';$('note').textContent=`Барлығы ${p.T.length} тест: ${SHOW} мысал + ${p.T.length-SHOW} жасырын`;
-  const r=mine.r['p'+(i+1)];if(r)$('res').innerHTML=`<p class="mut">Соңғы тексеру: ${r.ok?'<span class="ok">қабылданды</span>':'<span class="bad">қабылданбады</span>'} (${r.pass}/${r.total} тест, ${r.tries} әрекет)</p>`;
+  const r=mine.r[K(i)];if(r)$('res').innerHTML=`<p class="mut">Соңғы тексеру: ${r.ok?'<span class="ok">қабылданды</span>':'<span class="bad">қабылданбады</span>'} (${r.pass}/${r.total} тест, ${r.tries} әрекет)</p>`;
   drawList();
 }
-function saveDraft(){codes['p'+(cur+1)]=$('ed').value;ls.set('py8codes',codes)}
+function saveDraft(){if(cur<0)return;codes[K(cur)]=$('ed').value;ls.set('py8codes',codes)}
 function setStat(){
   const s=$('status');
   if(!ready){s.textContent='Python жүктелуде… (алғашқы рет 10–20 секунд)';return}
@@ -231,6 +279,8 @@ function setStat(){
 async function check(){
   const nm=$('nm').value.trim(),cl=$('cls').value.trim();
   if(!nm||!cl){$('res').innerHTML='<p class="bad">Алдымен аты-жөніңді және сыныбыңды жаз.</p>';$(nm?'cls':'nm').focus();return}
+  const cg=parseInt(cl);
+  if(G[cg]&&cg!==gr){$('res').innerHTML=`<p class="bad">Сыныбың ${esc(cl)}, бірақ ${gr}-сыныптың есептері ашық тұр. Жоғарыдан ${cg}-сыныпты таңда.</p>`;return}
   ls.set('py8me',{nm,cl});
   const code=$('ed').value,p=P[cur];
   if(!code.trim()){$('res').innerHTML='<p class="bad">Код жазылмаған.</p>';return}
@@ -245,11 +295,13 @@ async function check(){
       return `<tr><td>${j+1}${hid?' (жасырын)':''}</td><td class="${good?'ok':'bad'}"><b>${good?'✓ дұрыс':'✗ қате'}</b></td><td>${hid?'<span class="mut">енгізу жасырын</span>':`<pre>${esc(p.T[j][0])}</pre>`}</td><td><pre>${e?`<span class="bad">${esc(e)}</span>`:esc(o||'(бос)')}</pre></td><td>${hid?'':`<pre>${esc(p.T[j][1])}</pre>`}</td></tr>`}).join('');
   }
   const clean=code.replace(/#.*$/gm,'');
+  const banned=p.ban&&p.ban.test(clean);
   const kwOk=p.need[0].test(clean);
-  const ok=!!out&&pass===p.T.length&&kwOk;
-  if(out&&pass===p.T.length&&!kwOk)msg=`<p class="bad">Тесттер өтті, бірақ есеп шарты бойынша <b>${esc(p.need[1])}</b> қолданылуы керек.</p>`;
+  const ok=!!out&&pass===p.T.length&&kwOk&&!banned;
+  if(out&&banned)msg='<p class="bad">Бұл есепте sort() немесе sorted() қолдануға болмайды — сұрыптау алгоритмін өзің жаз.</p>';
+  else if(out&&pass===p.T.length&&!kwOk)msg=`<p class="bad">Тесттер өтті, бірақ есеп шарты бойынша <b>${esc(p.need[1])}</b> қолданылуы керек.</p>`;
   $('res').innerHTML=`<div id="verdict" class="${ok?'ok':'bad'}">${ok?'Дұрыс! Есеп қабылданды':'Әзірге дұрыс емес'}</div>${out?`<p>${pass}/${p.T.length} тест өтті</p>`:''}${msg}${rows?`<div class="scroll"><table class="tst"><tr><th>Тест</th><th>Нәтиже</th><th>Енгізу</th><th>Сенің шығаруың</th><th>Күтілген</th></tr>${rows}</table></div>`:''}`;
-  const key='p'+(cur+1),prev=mine.r[key];
+  const key=K(cur),prev=mine.r[key];
   mine.r[key]={ok:ok||!!prev?.ok,last:ok,pass,total:p.T.length,tries:(prev?.tries||0)+1,code:code.slice(0,5000),at:Date.now()};
   if(prev?.ok&&!ok)mine.r[key].code=prev.code;
   drawList();ls.set('py8mine',mine);
@@ -259,6 +311,8 @@ async function check(){
     catch(e){$('note').textContent='Нәтиже жіберілмеді: интернетті тексер'}}
 }
 
+$('gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGrade(+b.dataset.g)});
+$('cls').addEventListener('input',()=>{const g=parseInt($('cls').value);if(G[g]&&g!==gr)setGrade(g)});
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('run').addEventListener('click',check);
 $('clr').addEventListener('click',()=>{$('ed').value='';saveDraft();$('ed').focus()});
@@ -280,10 +334,11 @@ function drawT(){
   $('fcls').innerHTML='<option value="">Барлығы</option>'+cls.map(c=>`<option${c===f?' selected':''}>${esc(c)}</option>`).join('');
   const L=subs.filter(s=>!f||s.d.cls===f).sort((a,b)=>(a.d.cls||'').localeCompare(b.d.cls||'')||(a.d.name||'').localeCompare(b.d.name||''));
   $('tinfo').textContent=L.length?`${L.length} оқушы. Ұяшықты бассаң, оқушының коды ашылады.`:'Әзірге нәтиже жоқ. Оқушылар есеп тексерген сайын кесте автоматты түрде толады.';
-  $('sum').innerHTML=P.map((p,i)=>{const n=L.filter(s=>s.d.r?.['p'+(i+1)]?.ok).length,pc=L.length?Math.round(n/L.length*100):0;return `<div><span class="mut">${i+1}-есеп</span><b>${n}/${L.length}</b><span class="mut" style="font-size:13px">${esc(p.k.split(' · ')[0])}</span><i><span style="width:${pc}%"></span></i></div>`}).join('');
-  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+P.map((p,i)=>`<th style="text-align:center">${i+1}</th>`).join('')+'<th>Ұпай</th><th>Соңғы</th></tr>'+
+  const TG=G[parseInt(f)]||null;
+  $('sum').innerHTML=G[8].map((q,i)=>{const p=TG?TG[i]:{k:''};const n=L.filter(s=>s.d.r?.['p'+(i+1)]?.ok).length,pc=L.length?Math.round(n/L.length*100):0;return `<div><span class="mut">${i+1}-есеп</span><b>${n}/${L.length}</b><span class="mut" style="font-size:13px">${esc(p.k.split(' · ')[0])}</span><i><span style="width:${pc}%"></span></i></div>`}).join('');
+  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+G[8].map((p,i)=>`<th style="text-align:center" title="${TG?esc(TG[i].t):''}">${i+1}</th>`).join('')+'<th>Ұпай</th><th>Соңғы</th></tr>'+
    L.map(s=>{const r=s.d.r||{};let n=0;
-     const cells=P.map((p,i)=>{const x=r['p'+(i+1)];if(x?.ok)n++;
+     const cells=G[8].map((p,i)=>{const x=r['p'+(i+1)];if(x?.ok)n++;
        return `<td class="c ${x?(x.ok?'ok':'bad'):'mut'}" data-u="${esc(s.id)}" data-p="${i+1}" title="${x?esc(x.tries+' әрекет'):''}">${x?(x.ok?'✓':'✗'+x.tries):'–'}</td>`}).join('');
      return `<tr><td>${esc(s.d.name||'—')}</td><td>${esc(s.d.cls||'')}</td>${cells}<td><b>${n}/6</b></td><td class="mut">${esc(fmt(s.d.at))}</td></tr>`}).join('');
 }
@@ -297,8 +352,8 @@ $('tt').addEventListener('click',e=>{const c=e.target.closest('td.c');if(!c)retu
 });
 $('csv').addEventListener('click',async()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[['Оқушы','Сынып',...P.map((p,i)=>(i+1)+'-есеп'),'Ұпай'].map(q).join(',')];
-  subs.forEach(s=>{const r=s.d.r||{};const c=P.map((p,i)=>r['p'+(i+1)]?.ok?1:0);lines.push([s.d.name,s.d.cls,...c,c.reduce((a,b)=>a+b,0)].map(q).join(','))});
+  const lines=[['Оқушы','Сынып',...G[8].map((p,i)=>(i+1)+'-есеп'),'Ұпай'].map(q).join(',')];
+  subs.forEach(s=>{const r=s.d.r||{};const c=G[8].map((p,i)=>r['p'+(i+1)]?.ok?1:0);lines.push([s.d.name,s.d.cls,...c,c.reduce((a,b)=>a+b,0)].map(q).join(','))});
   try{await navigator.clipboard.writeText(lines.join('\n'));$('csvn').textContent='Көшірілді — Excel-ге қойыңыз'}catch{$('csvn').textContent='Көшіру мүмкін болмады'}
 });
 
@@ -337,7 +392,8 @@ $('refresh').addEventListener('click',load);
 setInterval(()=>{if(location.hash==='#teacher'&&!$('tctl').hidden)load()},60000);
 addEventListener('hashchange',()=>{if(location.hash==='#teacher')load()});
 
-show(0);route();if(location.hash==='#teacher')load();
+{const g=parseInt(me.cl);if(G[g]){gr=g;P=G[g]}}
+cur=-1;show(0);drawTabs();route();if(location.hash==='#teacher')load();
 boot();setStat();
 }
 </script>
