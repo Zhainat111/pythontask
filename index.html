@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python: циклдер бойынша 6 есеп</title>
+<meta name="description" content="8-сыныпқа арналған Python есептері: for, кірістірілген цикл, while, continue, break және else тақырыптары бойынша 6 есеп. Оқушы кодын жазып, браузерде тексереді, жасырын тесттер дұрыс не қате екенін көрсетеді. Мұғалім кабинетінде әр оқушының нәтижесі мен коды кесте түрінде көрінеді. Онлайн тексеру жүйесі, автоматты тестер.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--sea:light-dark(#bfe3ee,#123544);--ink:light-dark(#13242e,#e6eef0);--mut:light-dark(#4e6370,#9fb4bd);--line:light-dark(#d9dccb,#24404d);--card:light-dark(#fff,#112630);--brown:light-dark(#a8551b,#e39a62);--acc:light-dark(#d6127e,#ff5aac);--ok:light-dark(#1d7a3e,#5fd08a);--bad:light-dark(#b3261e,#ff7a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 18px;border-radius:8px;border:2px solid var(--ink);background:var(--card);font-weight:600;cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.5;cursor:wait}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{min-height:44px;font-size:16px;padding:0 12px;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.mut{color:var(--mut)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sea);border-bottom:3px solid var(--brown)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:18px}
+header h1{font-size:clamp(26px,4vw,40px);font-weight:800}
+header p{margin:4px 0 0;color:var(--mut)}
+nav{display:flex;gap:8px}
+nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:8px;color:var(--ink);text-decoration:none;font-weight:600;border:2px solid transparent}
+nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
+</style>
+<header><div class="wrap">
+  <div><h1>Python: циклдер бойынша 6 есеп</h1><p>8-сынып · Информатика, IV бөлім · кодыңды жазып, «Тексеру» батырмасын бас</p></div>
+  <nav id="nav"><a href="#" id="navS">Есептер</a><a href="#teacher" id="navT">Мұғалім кабинеті</a></nav>
+</div></header>
+
+<style>
+#who{display:flex;flex-wrap:wrap;gap:12px;align-items:end;padding-block:16px;border-bottom:1px solid var(--line)}
+#who label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+#who input{width:220px}#cls{width:110px!important}
+#status{font-size:14px;flex:1 1 260px}
+</style>
+<section class="wrap" id="who">
+  <label>Аты-жөнің<input id="nm" autocomplete="name" placeholder="Мысалы: Әлиев Арман"></label>
+  <label>Сынып<input id="cls" list="clsl" placeholder="8А"></label>
+  <datalist id="clsl"><option>8А</option><option>8Ә</option><option>8Б</option><option>8В</option><option>8Г</option></datalist>
+  <div id="status" class="mut">Python жүктелуде…</div>
+</section>
+
+<style>
+#student{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-block:20px 48px}
+#plist{display:grid;gap:6px;align-content:start}
+#plist button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);padding:8px 12px;height:auto}
+#plist button[aria-current]{border-color:var(--ink)}
+#plist b{font-size:20px;width:22px}
+#plist small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.dot{width:12px;height:12px;border-radius:50%;background:var(--line);margin-left:auto;flex:none}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}
+#prob h2{font-size:clamp(24px,3vw,34px)}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--sea);margin:8px 8px 0 0}
+#ptext{max-width:70ch}
+table{border-collapse:collapse;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
+#ed{width:100%;min-height:280px;margin-top:16px;padding:14px;font:15px/1.5 'Overpass Mono',monospace;border:2px solid var(--ink);border-radius:8px;background:var(--card);tab-size:4;resize:vertical}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+#res{margin-top:8px}
+#verdict{font-size:22px;font-weight:800;margin:8px 0}
+.tst td:first-child{width:70px}
+@media(max-width:760px){#student{grid-template-columns:minmax(0,1fr)}#plist{grid-template-columns:repeat(3,minmax(0,1fr))}#plist small{display:none}}
+</style>
+<main class="wrap" id="student">
+  <div id="plist"></div>
+  <article id="prob">
+    <h2 id="ptitle"></h2>
+    <div id="ptags"></div>
+    <p id="ptext"></p>
+    <div class="scroll"><table id="pex"></table></div>
+    <textarea id="ed" spellcheck="false" aria-label="Python коды"></textarea>
+    <div class="bar"><button class="main" id="run" disabled>Тексеру</button><button id="clr">Тазалау</button><span id="note" class="mut"></span></div>
+    <div id="res" aria-live="polite"></div>
+  </article>
+</main>
+
+<style>
+#teacher{padding-block:20px 48px}
+#login{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}#login label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+#teacher h2{font-size:clamp(24px,3vw,34px)}
+.tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+#sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+#sum div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
+#sum b{font-size:26px;display:block}
+#sum i{display:block;height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
+#sum i span{display:block;height:100%;background:var(--ok)}
+#tt td.c{text-align:center;cursor:pointer;font-weight:800}
+#tt td.c:hover{background:var(--sea)}
+#codev{margin-top:18px;background:var(--card);border:2px solid var(--ink);border-radius:8px;padding:14px}
+#codev pre{font:14px/1.45 'Overpass Mono',monospace;margin:8px 0 0}
+@media(max-width:600px){#sum{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="wrap" id="teacher" hidden>
+  <h2>Мұғалім кабинеті</h2>
+  <form id="login"><label>Мұғалім кілті<input id="key" type="password" autocomplete="current-password"></label><button class="main">Кіру</button></form>
+  <p class="mut" id="tinfo">Кілтті енгізіңіз.</p>
+  <div class="tbar" id="tctl" hidden>
+    <button id="refresh">Жаңарту</button>
+    <label>Сынып <select id="fcls"><option value="">Барлығы</option></select></label>
+    <button id="csv">Кестені көшіру (CSV)</button><span id="csvn" class="mut"></span>
+  </div>
+  <div id="sum"></div>
+  <div class="scroll"><table id="tt"></table></div>
+  <div id="codev" hidden></div>
+</section>
+
+<script>
+{
+const P=[
+ {t:'Кітап оқу марафоны',k:'for циклі · §4.1',lv:'жеңіл',need:[/\bfor\b/,'for'],
+  x:'Айша n күн кітап оқыды. Бірінші күні ол a бет, ал келесі әр күні алдыңғы күнгіден d бет артық оқыды. Айшаның барлығы неше бет оқығанын және неше күнде 20 немесе одан көп бет оқығанын анықтайтын программа құр. Енгізу: n, a, d — әрқайсысы жеке жолда. Шығару: барлық бет саны, содан кейін күн саны — жеке жолдарда.',
+  T:[['5\n10\n4','90\n2'],['3\n5\n2','21\n0'],['4\n20\n0','80\n4'],['1\n19\n5','19\n0']]},
+ {t:'Сандар баспалдағы',k:'кірістірілген цикл · §4.2',lv:'орташа',need:[/\bfor\b[\s\S]*\n[ \t]+for\b/,'кірістірілген for'],
+  x:'n саны берілген (1 ≤ n ≤ 9). Экранға n қатардан тұратын баспалдақ шығар: i-қатарда 1-ден i-ге дейінгі сандар бос орын арқылы тұрады. Соңғы жолға барлығы неше сан шыққанын жаз.',
+  T:[['4','1 \n1 2 \n1 2 3 \n1 2 3 4 \n10'],['1','1 \n1'],['6','1\n1 2\n1 2 3\n1 2 3 4\n1 2 3 4 5\n1 2 3 4 5 6\n21']]},
+ {t:'Велосипедке ақша жинау',k:'while циклі · §4.3',lv:'орташа',need:[/\bwhile\b/,'while'],
+  x:'Велосипедтің бағасы b теңге. Арман бірінші аптада k теңге жинады, ал келесі әр аптада алдыңғы аптадағыдан 500 теңге артық жинайды. Жиналған ақша велосипедке жеткенше неше апта өтеді және сатып алғаннан кейін неше теңге артылады? Енгізу: b, k — жеке жолдарда. Шығару: апта саны және артылған ақша — жеке жолдарда.',
+  T:[['21000\n3000','6\n4500'],['20000\n3000','5\n0'],['1000\n2500','1\n1500'],['10000\n3000','3\n500']]},
+ {t:'Ұзындыққа секіру',k:'continue · §4.4',lv:'орташа',need:[/\bcontinue\b/,'continue'],
+  x:'Спортшы n рет секірді. Әр секірудің нәтижесі сантиметрмен берілген, ал сәтсіз секіру 0 деп белгіленген. continue нұсқаулығын пайдаланып, сәтсіз секірулерді есепке алмай, сәтті секірулердің санын және олардың орташа нәтижесін тап. Кемінде бір секіру сәтті. Енгізу: n, содан кейін n нәтиже — әрқайсысы жеке жолда.',
+  T:[['5\n180\n0\n200\n190\n0','3\n190.0'],['3\n150\n160\n170','3\n160.0'],['4\n0\n0\n0\n175','1\n175.0']]},
+ {t:'Лифт',k:'break · §4.5',lv:'күрделі',need:[/\bbreak\b/,'break'],
+  x:'Лифт m килограмнан артық жүк көтермейді. Кезекте n адам тұр, олардың салмақтары кезек ретімен берілген. Адамдар лифтке бір-бірлеп кіреді. Кезекті адам кіргенде жалпы салмақ m-нен асып кететін болса, ол кірмейді, одан кейінгілер де кірмейді. Лифтке неше адам кіргенін және олардың жалпы салмағын тап. Циклді break арқылы тоқтат. Енгізу: m, n, содан кейін n салмақ — жеке жолдарда.',
+  T:[['300\n6\n70\n85\n60\n90\n40\n55','3\n215'],['400\n3\n80\n75\n90','3\n245'],['200\n3\n100\n100\n50','2\n200'],['60\n2\n75\n50','0\n0']]},
+ {t:'Телефон құлпы',k:'циклдің else блогы · §4.6',lv:'күрделі',need:[/^[ \t]*else\s*:/m,'else'],
+  x:'Бірінші жолда телефонның дұрыс коды берілген. Пайдаланушыға кодты енгізуге 3 мүмкіндік беріледі. Код дұрыс енгізілсе, «Ashyldy» сөзі мен нешінші әрекетте ашылғанын шығарып, циклді тоқтат. Үш әрекет те қате болса, «Bugattaldy» сөзін шығар. Есепті циклдің else блогын қолданып шеш.',
+  T:[['2580\n1234\n2580','Ashyldy 2'],['2580\n1111\n2222\n3333','Bugattaldy'],['4321\n4321','Ashyldy 1'],['7007\n1\n2\n7007','Ashyldy 3']]}
+];
+const SHOW=2;
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+
+const API_URL='ОСЫ_ЖЕРГЕ_WEB_APP_СІЛТЕМЕСІН_ҚОЙЫҢЫЗ';
+const API_OK=/^https:\/\/script\.google\.com\//.test(API_URL);
+let cur=0, codes=ls.get('py8codes',{}), mine=ls.get('py8mine',{r:{}}), ready=false;
+
+/* ---------- Python worker ---------- */
+const WSRC=`
+importScripts('https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js');
+let py;
+const DRV=\`
+import sys, io, traceback
+def __run(code, inp):
+    it = iter(inp.split('\\\\n'))
+    def _inp(p=''):
+        try:
+            return next(it)
+        except StopIteration:
+            raise EOFError('енгізілетін дерек қалмады')
+    out = io.StringIO(); old = sys.stdout; sys.stdout = out; err = ''
+    g = {'__name__': '__main__', 'input': _inp}
+    try:
+        exec(compile(code, 'main.py', 'exec'), g)
+    except SyntaxError as e:
+        err = f'SyntaxError ({e.lineno}-жол): {e.msg}'
+    except BaseException as e:
+        ln = [f.lineno for f in traceback.extract_tb(e.__traceback__) if f.filename == 'main.py']
+        err = type(e).__name__ + (f' ({ln[-1]}-жол)' if ln else '') + ': ' + str(e)
+    finally:
+        sys.stdout = old
+    return [out.getvalue(), err]
+\`;
+(async()=>{try{py=await loadPyodide({indexURL:'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/'});py.runPython(DRV);postMessage({ready:1})}catch(e){postMessage({fail:String(e)})}})();
+onmessage=e=>{const f=py.globals.get('__run');const res=e.data.tests.map(t=>f(e.data.code,t).toJs());postMessage({res})};
+`;
+let W=null, wait=null;
+function boot(){
+  ready=false;$('run').disabled=true;
+  W=new Worker(URL.createObjectURL(new Blob([WSRC],{type:'text/javascript'})));
+  W.onmessage=e=>{const d=e.data;
+    if(d.ready){ready=true;$('run').disabled=false;setStat()}
+    else if(d.fail){$('status').textContent='Python жүктелмеді: '+d.fail}
+    else if(wait){const w=wait;wait=null;w(d.res)}};
+  W.onerror=e=>{$('status').textContent='Python жүктелмеді. Бетті қайта ашып көріңіз.'};
+}
+function runPy(code,tests){return new Promise(res=>{
+  wait=res;W.postMessage({code,tests});
+  setTimeout(()=>{if(wait===res){wait=null;W.terminate();boot();res(null)}},6000);
+})}
+
+/* ---------- compare ---------- */
+const norm=s=>s.replace(/\r/g,'').split('\n').map(l=>l.trim()).filter((l,i,a)=>l!==''||a.slice(i).some(x=>x.trim()!==''));
+function same(got,exp){
+  const g=norm(got),e=norm(exp);
+  if(g.length!==e.length)return false;
+  return g.every((l,i)=>{const a=l.split(/\s+/),b=e[i].split(/\s+/);
+    return a.length===b.length&&a.every((x,j)=>x.toLowerCase()===b[j].toLowerCase()||(x!==''&&!isNaN(x)&&!isNaN(b[j])&&Math.abs(+x - +b[j])<1e-6))})
+}
+
+/* ---------- student UI ---------- */
+function drawList(){
+  $('plist').innerHTML=P.map((p,i)=>{const r=mine.r['p'+(i+1)];
+    return `<button data-i="${i}"${i===cur?' aria-current="true"':''}><b>${i+1}</b><span>${esc(p.t)}<small>${esc(p.k.split(' · ')[0])}</small></span><span class="dot ${r?(r.ok?'ok':'bad'):''}"></span></button>`}).join('');
+}
+function show(i){
+  saveDraft();cur=i;const p=P[i];
+  $('ptitle').textContent=`${i+1}-есеп. ${p.t}`;
+  $('ptags').innerHTML=`<span class="tag">${esc(p.k)}</span><span class="tag">Деңгейі: ${esc(p.lv)}</span>`;
+  $('ptext').textContent=p.x;
+  $('pex').innerHTML='<tr><th>Мысал</th><th>Енгізу</th><th>Нәтиже</th></tr>'+p.T.slice(0,SHOW).map((t,j)=>`<tr><td>${j+1}</td><td><pre>${esc(t[0])}</pre></td><td><pre>${esc(t[1])}</pre></td></tr>`).join('');
+  $('ed').value=codes['p'+(i+1)]??'';
+  $('res').innerHTML='';$('note').textContent=`Барлығы ${p.T.length} тест: ${SHOW} мысал + ${p.T.length-SHOW} жасырын`;
+  const r=mine.r['p'+(i+1)];if(r)$('res').innerHTML=`<p class="mut">Соңғы тексеру: ${r.ok?'<span class="ok">қабылданды</span>':'<span class="bad">қабылданбады</span>'} (${r.pass}/${r.total} тест, ${r.tries} әрекет)</p>`;
+  drawList();
+}
+function saveDraft(){codes['p'+(cur+1)]=$('ed').value;ls.set('py8codes',codes)}
+function setStat(){
+  const s=$('status');
+  if(!ready){s.textContent='Python жүктелуде… (алғашқы рет 10–20 секунд)';return}
+  s.innerHTML=API_OK?'<span class="ok">Дайын.</span> Әр тексерудің нәтижесі мұғалімге автоматты түрде жіберіледі.':'<span class="ok">Python дайын.</span> <span class="bad">Мұғалім сайтты әлі баптамаған: нәтиже жіберілмейді.</span>';
+}
+
+async function check(){
+  const nm=$('nm').value.trim(),cl=$('cls').value.trim();
+  if(!nm||!cl){$('res').innerHTML='<p class="bad">Алдымен аты-жөніңді және сыныбыңды жаз.</p>';$(nm?'cls':'nm').focus();return}
+  ls.set('py8me',{nm,cl});
+  const code=$('ed').value,p=P[cur];
+  if(!code.trim()){$('res').innerHTML='<p class="bad">Код жазылмаған.</p>';return}
+  saveDraft();$('run').disabled=true;$('res').innerHTML='<p class="mut">Тексерілуде…</p>';
+  const out=await runPy(code,p.T.map(t=>t[0]));
+  $('run').disabled=!ready;
+  let rows,pass=0,msg='';
+  if(!out){rows='';msg='<p class="bad">Программа 6 секундта аяқталмады. Шексіз цикл болуы мүмкін — цикл шартын тексер.</p>'}
+  else{
+    rows=out.map(([o,e],j)=>{const good=!e&&same(o,p.T[j][1]);if(good)pass++;
+      const hid=j>=SHOW;
+      return `<tr><td>${j+1}${hid?' (жасырын)':''}</td><td class="${good?'ok':'bad'}"><b>${good?'✓ дұрыс':'✗ қате'}</b></td><td>${hid?'<span class="mut">енгізу жасырын</span>':`<pre>${esc(p.T[j][0])}</pre>`}</td><td><pre>${e?`<span class="bad">${esc(e)}</span>`:esc(o||'(бос)')}</pre></td><td>${hid?'':`<pre>${esc(p.T[j][1])}</pre>`}</td></tr>`}).join('');
+  }
+  const clean=code.replace(/#.*$/gm,'');
+  const kwOk=p.need[0].test(clean);
+  const ok=!!out&&pass===p.T.length&&kwOk;
+  if(out&&pass===p.T.length&&!kwOk)msg=`<p class="bad">Тесттер өтті, бірақ есеп шарты бойынша <b>${esc(p.need[1])}</b> қолданылуы керек.</p>`;
+  $('res').innerHTML=`<div id="verdict" class="${ok?'ok':'bad'}">${ok?'Дұрыс! Есеп қабылданды':'Әзірге дұрыс емес'}</div>${out?`<p>${pass}/${p.T.length} тест өтті</p>`:''}${msg}${rows?`<div class="scroll"><table class="tst"><tr><th>Тест</th><th>Нәтиже</th><th>Енгізу</th><th>Сенің шығаруың</th><th>Күтілген</th></tr>${rows}</table></div>`:''}`;
+  const key='p'+(cur+1),prev=mine.r[key];
+  mine.r[key]={ok:ok||!!prev?.ok,last:ok,pass,total:p.T.length,tries:(prev?.tries||0)+1,code:code.slice(0,5000),at:Date.now()};
+  if(prev?.ok&&!ok)mine.r[key].code=prev.code;
+  drawList();ls.set('py8mine',mine);
+  if(API_OK){$('note').textContent='Жіберілуде…';
+    try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm,cls:cl,p:cur+1,ok,pass,total:p.T.length,code:code.slice(0,5000)})});
+      const j=await r.json();$('note').textContent=j.ok?'Нәтиже мұғалімге жіберілді':'Жіберілмеді: '+(j.error||'')}
+    catch(e){$('note').textContent='Нәтиже жіберілмеді: интернетті тексер'}}
+}
+
+$('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('run').addEventListener('click',check);
+$('clr').addEventListener('click',()=>{$('ed').value='';saveDraft();$('ed').focus()});
+$('ed').addEventListener('input',saveDraft);
+$('ed').addEventListener('keydown',e=>{
+  const t=e.target;
+  if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();t.setRangeText('    ',t.selectionStart,t.selectionEnd,'end');saveDraft()}
+  else if(e.key==='Enter'&&!e.ctrlKey){const s=t.value.slice(0,t.selectionStart),line=s.split('\n').pop();let ind=line.match(/^[ ]*/)[0];if(/:\s*$/.test(line))ind+='    ';e.preventDefault();t.setRangeText('\n'+ind,t.selectionStart,t.selectionEnd,'end');saveDraft()}
+  else if(e.key==='Enter'&&e.ctrlKey){e.preventDefault();if(!$('run').disabled)check()}
+});
+const me=ls.get('py8me',{});$('nm').value=me.nm||'';$('cls').value=me.cl||'';
+
+/* ---------- teacher ---------- */
+let subs=[];
+function fmt(t){if(!t)return'';const d=new Date(t);return d.toLocaleDateString('kk-KZ',{day:'2-digit',month:'2-digit'})+' '+d.toLocaleTimeString('kk-KZ',{hour:'2-digit',minute:'2-digit'})}
+function drawT(){
+  const f=$('fcls').value;
+  const cls=[...new Set(subs.map(s=>s.d.cls||''))].sort();
+  $('fcls').innerHTML='<option value="">Барлығы</option>'+cls.map(c=>`<option${c===f?' selected':''}>${esc(c)}</option>`).join('');
+  const L=subs.filter(s=>!f||s.d.cls===f).sort((a,b)=>(a.d.cls||'').localeCompare(b.d.cls||'')||(a.d.name||'').localeCompare(b.d.name||''));
+  $('tinfo').textContent=L.length?`${L.length} оқушы. Ұяшықты бассаң, оқушының коды ашылады.`:'Әзірге нәтиже жоқ. Оқушылар есеп тексерген сайын кесте автоматты түрде толады.';
+  $('sum').innerHTML=P.map((p,i)=>{const n=L.filter(s=>s.d.r?.['p'+(i+1)]?.ok).length,pc=L.length?Math.round(n/L.length*100):0;return `<div><span class="mut">${i+1}-есеп</span><b>${n}/${L.length}</b><span class="mut" style="font-size:13px">${esc(p.k.split(' · ')[0])}</span><i><span style="width:${pc}%"></span></i></div>`}).join('');
+  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+P.map((p,i)=>`<th style="text-align:center">${i+1}</th>`).join('')+'<th>Ұпай</th><th>Соңғы</th></tr>'+
+   L.map(s=>{const r=s.d.r||{};let n=0;
+     const cells=P.map((p,i)=>{const x=r['p'+(i+1)];if(x?.ok)n++;
+       return `<td class="c ${x?(x.ok?'ok':'bad'):'mut'}" data-u="${esc(s.id)}" data-p="${i+1}" title="${x?esc(x.tries+' әрекет'):''}">${x?(x.ok?'✓':'✗'+x.tries):'–'}</td>`}).join('');
+     return `<tr><td>${esc(s.d.name||'—')}</td><td>${esc(s.d.cls||'')}</td>${cells}<td><b>${n}/6</b></td><td class="mut">${esc(fmt(s.d.at))}</td></tr>`}).join('');
+}
+$('fcls').addEventListener('change',drawT);
+$('tt').addEventListener('click',e=>{const c=e.target.closest('td.c');if(!c)return;
+  const s=subs.find(x=>x.id===c.dataset.u),x=s?.d.r?.['p'+c.dataset.p],v=$('codev');
+  if(!x){v.hidden=true;return}
+  v.hidden=false;
+  v.innerHTML=`<b>${esc(s.d.name)} (${esc(s.d.cls)}) · ${esc(c.dataset.p)}-есеп</b> — <span class="${x.ok?'ok':'bad'}">${x.ok?'қабылданды':'қабылданбады'}</span>, соңғы тексеру ${x.pass}/${x.total} тест, ${x.tries} әрекет, ${esc(fmt(x.at))}<pre>${esc(x.code||'')}</pre>`;
+  v.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+$('csv').addEventListener('click',async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const lines=[['Оқушы','Сынып',...P.map((p,i)=>(i+1)+'-есеп'),'Ұпай'].map(q).join(',')];
+  subs.forEach(s=>{const r=s.d.r||{};const c=P.map((p,i)=>r['p'+(i+1)]?.ok?1:0);lines.push([s.d.name,s.d.cls,...c,c.reduce((a,b)=>a+b,0)].map(q).join(','))});
+  try{await navigator.clipboard.writeText(lines.join('\n'));$('csvn').textContent='Көшірілді — Excel-ге қойыңыз'}catch{$('csvn').textContent='Көшіру мүмкін болмады'}
+});
+
+function route(){const t=location.hash==='#teacher';$('nav').hidden=!t;
+  $('teacher').hidden=!t;$('student').hidden=t;$('who').hidden=t;
+  $('navT').toggleAttribute('aria-current',t);$('navS').toggleAttribute('aria-current',!t);
+  if(t)$('navT').setAttribute('aria-current','page');else $('navS').setAttribute('aria-current','page');}
+addEventListener('hashchange',route);
+
+/* ---------- teacher data ---------- */
+let tkey=ls.get('py8key','');$('key').value=tkey;
+async function load(){
+  if(!API_OK){$('tinfo').textContent='Алдымен index.html файлындағы API_URL жолына Apps Script сілтемесін қойыңыз.';return}
+  if(!tkey)return;
+  $('tinfo').textContent='Нәтижелер жүктелуде…';
+  try{
+    const r=await fetch(API_URL+'?key='+encodeURIComponent(tkey));const j=await r.json();
+    if(j.error){$('tinfo').textContent=j.error==='key'?'Кілт қате.':'Қате: '+j.error;$('tctl').hidden=true;return}
+    ls.set('py8key',tkey);$('login').hidden=true;$('tctl').hidden=false;
+    const m={};
+    for(const [at,name,cls,p,ok,pass,total,code] of j.rows){
+      const id=(String(cls).trim()+'|'+String(name).trim()).toLowerCase();
+      const s=m[id]??={id,d:{name:String(name).trim(),cls:String(cls).trim().toUpperCase(),at:0,r:{}}};
+      const t=+new Date(at),k='p'+p,x=s.d.r[k]??={ok:false,tries:0};
+      const good=ok===true||ok==='TRUE'||ok==='true';
+      x.tries++;x.pass=pass;x.total=total;x.at=t;
+      if(good||!x.ok)x.code=String(code??'');
+      if(good)x.ok=true;
+      if(t>s.d.at)s.d.at=t;
+    }
+    subs=Object.values(m);drawT();
+  }catch(e){$('tinfo').textContent='Нәтижелер жүктелмеді. Интернетті немесе сілтемені тексеріңіз.'}
+}
+$('login').addEventListener('submit',e=>{e.preventDefault();tkey=$('key').value.trim();load()});
+$('refresh').addEventListener('click',load);
+setInterval(()=>{if(location.hash==='#teacher'&&!$('tctl').hidden)load()},60000);
+addEventListener('hashchange',()=>{if(location.hash==='#teacher')load()});
+
+show(0);route();if(location.hash==='#teacher')load();
+boot();setStat();
+}
+</script>
+</body>
+</html>
