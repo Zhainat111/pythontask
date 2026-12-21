@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Python: программалау есептері</title>
-<meta name="description" content="8-сыныпқа арналған Python есептері: for, кірістірілген цикл, while, continue, break және else тақырыптары бойынша 6 есеп. Оқушы кодын жазып, браузерде тексереді, жасырын тесттер дұрыс не қате екенін көрсетеді. Мұғалім кабинетінде әр оқушының нәтижесі мен коды кесте түрінде көрінеді. Онлайн тексеру жүйесі, автоматты тестер.">
+<title>Python: программалау есептері (10–11-сынып)</title>
+<meta name="description" content="10–11-сыныпқа арналған 18 Python есебі: циклдер, массивтер, функциялар, рекурсия, жолдар, файлдар және сұрыптау. Оқушы кодын жазып, браузерде тексереді, жасырын тесттер дұрыс не қате екенін көрсетеді. Мұғалім кабинетінде әр оқушының нәтижесі мен коды кесте түрінде көрінеді. Онлайн тексеру жүйесі, автоматты тестер.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -38,7 +38,7 @@ nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;bord
 nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
 </style>
 <header><div class="wrap">
-  <div><h1>Python: программалау есептері</h1><p>8, 9, 10-сынып · сыныбыңды жаз, кодыңды жазып, «Тексеру» батырмасын бас</p></div>
+  <div><h1>Python: программалау есептері</h1><p>10–11-сынып · 18 есеп: циклдер, массивтер, функциялар мен жолдар · кодыңды жазып, «Тексеру» батырмасын бас</p></div>
   <nav id="nav"><a href="#" id="navS">Есептер</a><a href="#teacher" id="navT">Мұғалім кабинеті</a></nav>
 </div></header>
 
@@ -50,15 +50,15 @@ nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
 </style>
 <section class="wrap" id="who">
   <label>Аты-жөнің<input id="nm" autocomplete="name" placeholder="Мысалы: Әлиев Арман"></label>
-  <label>Сынып<input id="cls" list="clsl" placeholder="8А"></label>
-  <datalist id="clsl"><option>8А</option><option>8Ә</option><option>8Б</option><option>8В</option><option>8Г</option></datalist>
+  <label>Сынып<input id="cls" list="clsl" placeholder="10А"></label>
+  <datalist id="clsl"><option>10А</option><option>10Ә</option><option>10Б</option><option>11А</option><option>11Ә</option><option>11Б</option></datalist>
   <div id="status" class="mut">Python жүктелуде…</div>
 </section>
 
 <style>
 #student{display:grid;grid-template-columns:220px minmax(0,1fr);gap:24px;padding-block:20px 48px}
 #plist{display:grid;gap:6px;align-content:start}
-#gtabs{display:flex;gap:6px;margin-bottom:10px}#gtabs button{flex:1;padding:0 4px;font-size:14px;white-space:nowrap;border-color:var(--line)}#gtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#gtabs{display:grid;gap:6px;margin-bottom:10px}#gtabs button{padding:0 8px;font-size:15px;text-align:left;border-color:var(--line)}#gtabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #plist button{display:flex;gap:10px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--card);padding:8px 12px;height:auto}
 #plist button[aria-current]{border-color:var(--ink)}
 #plist b{font-size:20px;width:22px}
@@ -77,7 +77,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
 #res{margin-top:8px}
 #verdict{font-size:22px;font-weight:800;margin:8px 0}
 .tst td:first-child{width:70px}
-@media(max-width:760px){#student{grid-template-columns:minmax(0,1fr)}#plist{grid-template-columns:repeat(3,minmax(0,1fr))}#plist small{display:none}}
+@media(max-width:760px){#gtabs{grid-template-columns:repeat(3,minmax(0,1fr))}#gtabs button{text-align:center;font-size:13px}#student{grid-template-columns:minmax(0,1fr)}#plist{grid-template-columns:repeat(3,minmax(0,1fr))}#plist small{display:none}}
 </style>
 <main class="wrap" id="student">
   <div><div id="gtabs" role="tablist"></div><div id="plist"></div></div>
@@ -97,7 +97,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
 #login{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:16px 0}#login label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 #teacher h2{font-size:clamp(24px,3vw,34px)}
 .tbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
-#sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+#sum{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:16px 0}#sum b{font-size:20px!important}#tt td.c,#tt th{padding:6px 5px}
 #sum div{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px}
 #sum b{font-size:26px;display:block}
 #sum i{display:block;height:8px;background:var(--line);border-radius:4px;margin-top:6px;overflow:hidden}
@@ -124,7 +124,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
 
 <script>
 {
-const G={8:[
+const G={1:[
  {t:'Кітап оқу марафоны',k:'for циклі · §4.1',lv:'жеңіл',need:[/\bfor\b/,'for'],
   x:'Айша n күн кітап оқыды. Бірінші күні ол a бет, ал келесі әр күні алдыңғы күнгіден d бет артық оқыды. Айшаның барлығы неше бет оқығанын және неше күнде 20 немесе одан көп бет оқығанын анықтайтын программа құр. Енгізу: n, a, d — әрқайсысы жеке жолда. Шығару: барлық бет саны, содан кейін күн саны — жеке жолдарда.',
   T:[['5\n10\n4','90\n2'],['3\n5\n2','21\n0'],['4\n20\n0','80\n4'],['1\n19\n5','19\n0']]},
@@ -144,7 +144,7 @@ const G={8:[
   x:'Бірінші жолда телефонның дұрыс коды берілген. Пайдаланушыға кодты енгізуге 3 мүмкіндік беріледі. Код дұрыс енгізілсе, «Ashyldy» сөзі мен нешінші әрекетте ашылғанын шығарып, циклді тоқтат. Үш әрекет те қате болса, «Bugattaldy» сөзін шығар. Есепті циклдің else блогын қолданып шеш.',
   T:[['2580\n1234\n2580','Ashyldy 2'],['2580\n1111\n2222\n3333','Bugattaldy'],['4321\n4321','Ashyldy 1'],['7007\n1\n2\n7007','Ashyldy 3']]}
 ],
-9:[
+2:[
  {t:"Орташадан жылы күндер",k:"бірөлшемді массив · §4.1–4.2",lv:"жеңіл",need:[/\bsplit\s*\(/,"split()"],
   x:"Бірінші жолда n саны, екінші жолда n күннің ауа температурасы бір жолда бос орын арқылы берілген. Температураларды тізімге енгізіп, орташа температурадан жоғары болған күндердің температураларын енгізілген ретімен бір жолға шығар.",
   T:[["5\n20 25 18 30 22","25 30"],["4\n10 10 10 14","14"],["6\n-5 3 0 7 -2 9","3 7 9"],["3\n1 2 6","6"]]},
@@ -164,7 +164,7 @@ const G={8:[
   x:"Бірінші жолда n және m сандары берілген: n — оқушылар саны, m — бағалар саны. Келесі n жолдың әрқайсысында бір оқушының m бағасы бос орын арқылы жазылған. Әр оқушының бағаларының қосындысын жеке жолға шығар. Соңғы жолға қосындысы ең үлкен оқушының нөмірін шығар (бірнешеу болса, біріншісінің).",
   T:[["3 4\n5 4 3 5\n2 3 4 1\n5 5 5 4","17\n10\n19\n3"],["2 2\n1 1\n3 0","2\n3\n2"],["1 3\n7 8 9","24\n1"],["3 2\n4 4\n9 1\n2 2","8\n10\n4\n2"]]}
 ],
-10:[
+3:[
  {t:"Үш санның ЕҮОБ-ы",k:"функциялар · §3.1–3.4",lv:"жеңіл",need:[/\bdef\s+\w+\s*\(/,"def арқылы өз функцияң"],
   x:"Екі санның ең үлкен ортақ бөлгішін (ЕҮОБ) қайтаратын функция жаз. Сол функцияны қолданып, енгізілген үш натурал санның ЕҮОБ-ын тап. Енгізу: a, b, c — жеке жолдарда.",
   T:[["12\n18\n24","6"],["7\n14\n5","1"],["100\n75\n50","25"],["9\n9\n9","9"]]},
@@ -184,7 +184,9 @@ const G={8:[
   x:"Бір жолда бүтін сандар тізімі берілген. Оны көпіршікті сұрыптау (bubble sort) әдісімен өсуі бойынша сұрыпта. Бірінші жолға сұрыпталған тізімді, екінші жолға сұрыптау кезінде көршілес элементтердің неше рет орын ауыстырғанын шығар. sort() пен sorted() қолдануға болмайды.",
   T:[["5 3 8 1","1 3 5 8\n4"],["1 2 3","1 2 3\n0"],["4 3 2 1","1 2 3 4\n6"],["7 7 2","2 7 7\n2"]]}
 ]};
-let gr=8,P=G[8];
+const GN={1:'Циклдер',2:'Массивтер',3:'Функция, жол'};
+const ALL=[...G[1],...G[2],...G[3]];
+let gr=1,P=G[1];const off=()=>(gr-1)*6;
 const SHOW=2;
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -193,8 +195,8 @@ const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{retur
 const API_URL='https://script.google.com/macros/s/AKfycbx6SQK8vuUUVEewHhq-thdijlv6Pvl3VLhLwU3ItCmXYVJbInc68PCvDGJw7xPWsn9y/exec';
 const API_OK=/^https:\/\/script\.google\.com\//.test(API_URL);
 let cur=0, codes=ls.get('py8codes',{}), mine=ls.get('py8mine',{r:{}}), ready=false;
-const K=i=>'g'+gr+'p'+(i+1);
-for(const o of [codes,mine.r])for(const k of Object.keys(o))if(/^p\d$/.test(k)){o['g8'+k]=o[k];delete o[k]}
+const K=i=>'p'+(off()+i+1);
+for(const o of [codes,mine.r])for(const k of Object.keys(o)){const m=k.match(/^g(8|9|10)p(\d)$/);if(m){o['p'+((m[1]-8)*6+ +m[2])]=o[k];delete o[k]}}
 
 /* ---------- Python worker ---------- */
 const WSRC=`
@@ -254,14 +256,14 @@ function same(got,exp){
 /* ---------- student UI ---------- */
 function drawList(){
   $('plist').innerHTML=P.map((p,i)=>{const r=mine.r[K(i)];
-    return `<button data-i="${i}"${i===cur?' aria-current="true"':''}><b>${i+1}</b><span>${esc(p.t)}<small>${esc(p.k.split(' · ')[0])}</small></span><span class="dot ${r?(r.ok?'ok':'bad'):''}"></span></button>`}).join('');
+    return `<button data-i="${i}"${i===cur?' aria-current="true"':''}><b>${off()+i+1}</b><span>${esc(p.t)}<small>${esc(p.k.split(' · ')[0])}</small></span><span class="dot ${r?(r.ok?'ok':'bad'):''}"></span></button>`}).join('');
 }
-function setGrade(g){if(!G[g]||g===gr&&$('gtabs').innerHTML)return drawTabs();saveDraft();gr=g;P=G[g];cur=-1;show(0);drawTabs()}
-function drawTabs(){$('gtabs').innerHTML=[8,9,10].map(g=>`<button role="tab" data-g="${g}" aria-selected="${g===gr}">${g}-сынып</button>`).join('')}
+function setGrade(g){if(!G[g]||g===gr&&$('gtabs').innerHTML)return drawTabs();saveDraft();gr=g;P=G[g];ls.set('py8gr',g);cur=-1;show(0);drawTabs()}
+function drawTabs(){$('gtabs').innerHTML=[1,2,3].map(g=>`<button role="tab" data-g="${g}" aria-selected="${g===gr}">${GN[g]}</button>`).join('')}
 function show(i){
   saveDraft();cur=i;const p=P[i];
-  $('ptitle').textContent=`${i+1}-есеп. ${p.t}`;
-  $('ptags').innerHTML=`<span class="tag">${esc(p.k)}</span><span class="tag">Деңгейі: ${esc(p.lv)}</span>`;
+  $('ptitle').textContent=`${off()+i+1}-есеп. ${p.t}`;
+  $('ptags').innerHTML=`<span class="tag">${esc(p.k.split(' · ')[0])}</span><span class="tag">Деңгейі: ${esc(p.lv)}</span>`;
   $('ptext').textContent=p.x;
   $('pex').innerHTML='<tr><th>Мысал</th><th>Енгізу</th><th>Нәтиже</th></tr>'+p.T.slice(0,SHOW).map((t,j)=>`<tr><td>${j+1}</td><td><pre>${esc(t[0])}</pre></td><td><pre>${esc(t[1])}</pre></td></tr>`).join('');
   $('ed').value=codes[K(i)]??'';
@@ -279,8 +281,6 @@ function setStat(){
 async function check(){
   const nm=$('nm').value.trim(),cl=$('cls').value.trim();
   if(!nm||!cl){$('res').innerHTML='<p class="bad">Алдымен аты-жөніңді және сыныбыңды жаз.</p>';$(nm?'cls':'nm').focus();return}
-  const cg=parseInt(cl);
-  if(G[cg]&&cg!==gr){$('res').innerHTML=`<p class="bad">Сыныбың ${esc(cl)}, бірақ ${gr}-сыныптың есептері ашық тұр. Жоғарыдан ${cg}-сыныпты таңда.</p>`;return}
   ls.set('py8me',{nm,cl});
   const code=$('ed').value,p=P[cur];
   if(!code.trim()){$('res').innerHTML='<p class="bad">Код жазылмаған.</p>';return}
@@ -306,13 +306,12 @@ async function check(){
   if(prev?.ok&&!ok)mine.r[key].code=prev.code;
   drawList();ls.set('py8mine',mine);
   if(API_OK){$('note').textContent='Жіберілуде…';
-    try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm,cls:cl,p:cur+1,ok,pass,total:p.T.length,code:code.slice(0,5000)})});
+    try{const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({name:nm,cls:cl,p:off()+cur+1,ok,pass,total:p.T.length,code:code.slice(0,5000)})});
       const j=await r.json();$('note').textContent=j.ok?'Нәтиже мұғалімге жіберілді':'Жіберілмеді: '+(j.error||'')}
     catch(e){$('note').textContent='Нәтиже жіберілмеді: интернетті тексер'}}
 }
 
 $('gtabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGrade(+b.dataset.g)});
-$('cls').addEventListener('input',()=>{const g=parseInt($('cls').value);if(G[g]&&g!==gr)setGrade(g)});
 $('plist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
 $('run').addEventListener('click',check);
 $('clr').addEventListener('click',()=>{$('ed').value='';saveDraft();$('ed').focus()});
@@ -334,13 +333,12 @@ function drawT(){
   $('fcls').innerHTML='<option value="">Барлығы</option>'+cls.map(c=>`<option${c===f?' selected':''}>${esc(c)}</option>`).join('');
   const L=subs.filter(s=>!f||s.d.cls===f).sort((a,b)=>(a.d.cls||'').localeCompare(b.d.cls||'')||(a.d.name||'').localeCompare(b.d.name||''));
   $('tinfo').textContent=L.length?`${L.length} оқушы. Ұяшықты бассаң, оқушының коды ашылады.`:'Әзірге нәтиже жоқ. Оқушылар есеп тексерген сайын кесте автоматты түрде толады.';
-  const TG=G[parseInt(f)]||null;
-  $('sum').innerHTML=G[8].map((q,i)=>{const p=TG?TG[i]:{k:''};const n=L.filter(s=>s.d.r?.['p'+(i+1)]?.ok).length,pc=L.length?Math.round(n/L.length*100):0;return `<div><span class="mut">${i+1}-есеп</span><b>${n}/${L.length}</b><span class="mut" style="font-size:13px">${esc(p.k.split(' · ')[0])}</span><i><span style="width:${pc}%"></span></i></div>`}).join('');
-  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+G[8].map((p,i)=>`<th style="text-align:center" title="${TG?esc(TG[i].t):''}">${i+1}</th>`).join('')+'<th>Ұпай</th><th>Соңғы</th></tr>'+
+  $('sum').innerHTML=ALL.map((p,i)=>{const n=L.filter(s=>s.d.r?.['p'+(i+1)]?.ok).length,pc=L.length?Math.round(n/L.length*100):0;return `<div><span class="mut">${i+1}-есеп</span><b>${n}/${L.length}</b><span class="mut" style="font-size:13px">${esc(p.t)}</span><i><span style="width:${pc}%"></span></i></div>`}).join('');
+  $('tt').innerHTML='<tr><th>Оқушы</th><th>Сынып</th>'+ALL.map((p,i)=>`<th style="text-align:center" title="${esc(p.t)}">${i+1}</th>`).join('')+'<th>Ұпай</th><th>Соңғы</th></tr>'+
    L.map(s=>{const r=s.d.r||{};let n=0;
-     const cells=G[8].map((p,i)=>{const x=r['p'+(i+1)];if(x?.ok)n++;
+     const cells=ALL.map((p,i)=>{const x=r['p'+(i+1)];if(x?.ok)n++;
        return `<td class="c ${x?(x.ok?'ok':'bad'):'mut'}" data-u="${esc(s.id)}" data-p="${i+1}" title="${x?esc(x.tries+' әрекет'):''}">${x?(x.ok?'✓':'✗'+x.tries):'–'}</td>`}).join('');
-     return `<tr><td>${esc(s.d.name||'—')}</td><td>${esc(s.d.cls||'')}</td>${cells}<td><b>${n}/6</b></td><td class="mut">${esc(fmt(s.d.at))}</td></tr>`}).join('');
+     return `<tr><td>${esc(s.d.name||'—')}</td><td>${esc(s.d.cls||'')}</td>${cells}<td><b>${n}/18</b></td><td class="mut">${esc(fmt(s.d.at))}</td></tr>`}).join('');
 }
 $('fcls').addEventListener('change',drawT);
 $('tt').addEventListener('click',e=>{const c=e.target.closest('td.c');if(!c)return;
@@ -352,8 +350,8 @@ $('tt').addEventListener('click',e=>{const c=e.target.closest('td.c');if(!c)retu
 });
 $('csv').addEventListener('click',async()=>{
   const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const lines=[['Оқушы','Сынып',...G[8].map((p,i)=>(i+1)+'-есеп'),'Ұпай'].map(q).join(',')];
-  subs.forEach(s=>{const r=s.d.r||{};const c=G[8].map((p,i)=>r['p'+(i+1)]?.ok?1:0);lines.push([s.d.name,s.d.cls,...c,c.reduce((a,b)=>a+b,0)].map(q).join(','))});
+  const lines=[['Оқушы','Сынып',...ALL.map((p,i)=>(i+1)+'-есеп'),'Ұпай'].map(q).join(',')];
+  subs.forEach(s=>{const r=s.d.r||{};const c=ALL.map((p,i)=>r['p'+(i+1)]?.ok?1:0);lines.push([s.d.name,s.d.cls,...c,c.reduce((a,b)=>a+b,0)].map(q).join(','))});
   try{await navigator.clipboard.writeText(lines.join('\n'));$('csvn').textContent='Көшірілді — Excel-ге қойыңыз'}catch{$('csvn').textContent='Көшіру мүмкін болмады'}
 });
 
@@ -392,7 +390,7 @@ $('refresh').addEventListener('click',load);
 setInterval(()=>{if(location.hash==='#teacher'&&!$('tctl').hidden)load()},60000);
 addEventListener('hashchange',()=>{if(location.hash==='#teacher')load()});
 
-{const g=parseInt(me.cl);if(G[g]){gr=g;P=G[g]}}
+{const g=ls.get('py8gr',1);if(G[g]){gr=g;P=G[g]}}
 cur=-1;show(0);drawTabs();route();if(location.hash==='#teacher')load();
 boot();setStat();
 }
