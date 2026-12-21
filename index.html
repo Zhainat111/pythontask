@@ -148,7 +148,7 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
-const API_URL='ОСЫ_ЖЕРГЕ_WEB_APP_СІЛТЕМЕСІН_ҚОЙЫҢЫЗ';
+const API_URL='https://script.google.com/macros/s/AKfycbx6SQK8vuUUVEewHhq-thdijlv6Pvl3VLhLwU3ItCmXYVJbInc68PCvDGJw7xPWsn9y/exec';
 const API_OK=/^https:\/\/script\.google\.com\//.test(API_URL);
 let cur=0, codes=ls.get('py8codes',{}), mine=ls.get('py8mine',{r:{}}), ready=false;
 
