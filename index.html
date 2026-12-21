@@ -56,7 +56,7 @@ nav a[aria-current]{border-color:var(--ink);background:var(--bg)}
   <datalist id="clsl"><option>10А</option><option>10Ә</option><option>10Б</option><option>11А</option><option>11Ә</option><option>11Б</option></datalist>
   <div id="status" class="mut">Python жүктелуде…</div>
   <button id="fsb" type="button">Толық экранда жұмыс істеу</button>
-  <p id="proc">Бұл бетте адалдық бақылауы қосулы: беттен шығу, код қою әрекеттері және жұмыс уақыты мұғалімге көрінеді. Код қоюға (Ctrl+V) болмайды — өзің жаз.</p>
+  <p id="proc">Бұл бетте адалдық бақылауы қосулы: беттен шығу, сырттан қойылған код және жұмыс уақыты мұғалімге көрінеді.</p>
 </section>
 
 <style>
@@ -126,7 +126,7 @@ td pre{margin:0;font:14px/1.4 'Overpass Mono',monospace}
   </div>
   <div id="sum"></div>
   <div class="scroll"><table id="tt"></table></div>
-  <p id="legend">⚠ — адалдық ескертуі: беттен 3+ рет шығу, кодтың бірден пайда болуы, код қою әрекеттері, басқа оқушының кодына 85%+ ұқсастық. Бұл тек белгі, дәлел емес: ұяшықты басып, мәліметін қараңыз да, оқушымен сөйлесіңіз.</p>
+  <p id="legend">⚠ — адалдық ескертуі: беттен 3+ рет шығу, сырттан код қою (40+ таңба), кодтың бірден пайда болуы, басқа оқушының кодына 85%+ ұқсастық. Бұл тек белгі, дәлел емес: ұяшықты басып, мәліметін қараңыз да, оқушымен сөйлесіңіз.</p>
   <div id="codev" hidden></div>
 </section>
 
@@ -332,7 +332,7 @@ $('ed').addEventListener('keydown',e=>{
 });
 /* ---------- adaldyq baqylauy ---------- */
 const IG=()=>mine.ig??={};
-const ig=()=>{if(cur<0)return {};return IG()[K(cur)]??={leave:0,away:0,paste:0,ins:0,keys:0,sec:0,fs:0}};
+const ig=()=>{if(cur<0)return {};return IG()[K(cur)]??={leave:0,away:0,paste:0,pch:0,ipc:0,ins:0,keys:0,sec:0,fs:0}};
 const onStudent=()=>!$('student').hidden;
 let awayT=0,dirty=false,lastLen=0;
 function goAway(){if(awayT||!onStudent())return;awayT=Date.now();ig().leave++;dirty=true}
@@ -340,7 +340,14 @@ function comeBack(){if(!awayT)return;ig().away+=Math.round((Date.now()-awayT)/10
 document.addEventListener('visibilitychange',()=>document.hidden?goAway():comeBack());
 addEventListener('blur',goAway);addEventListener('focus',comeBack);
 function showIW(){const g=ig();$('iw').textContent=g.leave?`Бұл есепте беттен ${g.leave} рет шықтың`:''}
-for(const ev of ['paste','drop'])$('ed').addEventListener(ev,e=>{e.preventDefault();ig().paste++;dirty=true;$('note').textContent='Код қоюға болмайды — өзің жаз'});
+let myCopy='';
+for(const ev of ['copy','cut'])$('ed').addEventListener(ev,()=>{const t=$('ed');myCopy=t.value.slice(t.selectionStart,t.selectionEnd)});
+function pasted(txt){const g=ig(),t=String(txt||'');if(!t)return;
+  const own=t===myCopy||$('ed').value.includes(t)||t.trim().length<10;
+  if(own)g.ipc=(g.ipc|0)+t.length;else{g.paste++;g.pch=(g.pch|0)+t.length}
+  dirty=true;setTimeout(()=>{lastLen=$('ed').value.length},0)}
+$('ed').addEventListener('paste',e=>pasted(e.clipboardData?.getData('text')));
+$('ed').addEventListener('drop',e=>pasted(e.dataTransfer?.getData('text')));
 $('ed').addEventListener('keydown',e=>{if(e.key.length===1||e.key==='Enter'||e.key==='Backspace'){ig().keys++;dirty=true}},true);
 $('ed').addEventListener('focus',()=>{lastLen=$('ed').value.length});
 $('ed').addEventListener('input',e=>{const n=$('ed').value.length;if(n-lastLen>25&&!/^insertFromPaste|^insertFromDrop/.test(e.inputType||'')){ig().ins++;dirty=true}lastLen=n});
@@ -379,16 +386,16 @@ function calcSim(){SIM={};
 function flags(x,id,p){const g=x.ig||{},f=[];
   if(g.leave>=3)f.push(`беттен ${g.leave} рет шыққан`);
   if(g.ins>0)f.push(`кодтың үлкен бөлігі бірден пайда болған (${g.ins} рет)`);
-  if(g.paste>=3)f.push(`код қоюға ${g.paste} рет әрекет жасаған`);
+  if((g.pch|0)>=40)f.push(`сырттан код қойған (${g.paste} рет, ${g.pch} таңба)`);
   if(g.fs>=2)f.push(`толық экраннан ${g.fs} рет шыққан`);
-  if(x.ok&&g.keys!=null&&x.code&&g.keys<x.code.replace(/\s/g,'').length*0.5)f.push('пернелер саны код көлемінен әлдеқайда аз');
+  if(x.ok&&g.keys!=null&&x.code&&(g.pch|0)<40&&g.keys<(x.code.replace(/\s/g,'').length-(g.ipc|0))*0.5)f.push('пернелер саны код көлемінен әлдеқайда аз');
   const s=SIM[p]?.[id];if(s?.length)f.push('басқа оқушының кодына өте ұқсас');
   return f}
 $('fcls').addEventListener('change',drawT);
 function igBox(x,id,p){const g=x.ig;if(!g)return '<p class="mut">Бақылау деректері жоқ.</p>';
   const mm=s=>s>=60?Math.floor(s/60)+' мин '+(s%60)+' с':s+' с';
   const fl=flags(x,id,p),sim=(SIM[p]?.[id]||[]).map(o=>{const t=subs.find(z=>z.id===o.id);return esc((t?.d.name||'?')+' ('+(t?.d.cls||'')+') — '+o.pct+'%')});
-  return `<ul><li>Жұмыс уақыты: ${mm(g.sec|0)}</li><li>Беттен шығу: ${g.leave|0} рет, барлығы ${mm(g.away|0)}</li><li>Код қою әрекеті (бұғатталды): ${g.paste|0}</li><li>Кодтың бірден пайда болуы: ${g.ins|0}</li><li>Басылған перне: ${g.keys|0}</li><li>Толық экраннан шығу: ${g.fs|0}</li>${sim.length?`<li class="bad">Ұқсас код: ${sim.join(', ')}</li>`:''}</ul>${fl.length?`<p class="bad">⚠ ${esc(fl.join('; '))}</p>`:'<p class="ok">Ескерту жоқ</p>'}`}
+  return `<ul><li>Жұмыс уақыты: ${mm(g.sec|0)}</li><li>Беттен шығу: ${g.leave|0} рет, барлығы ${mm(g.away|0)}</li><li>Сырттан қойылған код: ${g.paste|0} рет, ${g.pch|0} таңба</li><li>Өз кодынан көшіріп қойғаны: ${g.ipc|0} таңба</li><li>Кодтың бірден пайда болуы: ${g.ins|0}</li><li>Басылған перне: ${g.keys|0}</li><li>Толық экраннан шығу: ${g.fs|0}</li>${sim.length?`<li class="bad">Ұқсас код: ${sim.join(', ')}</li>`:''}</ul>${fl.length?`<p class="bad">⚠ ${esc(fl.join('; '))}</p>`:'<p class="ok">Ескерту жоқ</p>'}`}
 $('tt').addEventListener('click',e=>{const c=e.target.closest('td.c');if(!c)return;
   const s=subs.find(x=>x.id===c.dataset.u),x=s?.d.r?.['p'+c.dataset.p],v=$('codev');
   if(!x){v.hidden=true;return}
